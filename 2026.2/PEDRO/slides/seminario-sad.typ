@@ -78,13 +78,14 @@
 ]
 
 #slide([6. VIKOR: passos])[
+  #set text(size: 13.5pt)
   1. Melhor e pior valor de cada critério, $ f_j^* $ e $ f_j^- $, e normalização por distância ao melhor:
      $ r_(i j) = (f_j^* - f_(i j)) / (f_j^* - f_j^-) $
   2. Soma e pior caso:
      $ S_i = sum_j w_j r_(i j) quad R_i = max_j (w_j r_(i j)) $
   3. Índice de compromisso, quanto menor melhor:
      $ Q_i = v (S_i - S^*)/(S^- - S^*) + (1 - v)(R_i - R^*)/(R^- - R^*) $
-  4. Aceitabilidade: a vantagem de Q da primeira sobre a segunda precisa superar $ 1/(m - 1) $, e a primeira precisa ser a melhor em S ou em R.
+  4. Aceitabilidade: a vantagem de Q da primeira sobre a segunda precisa superar o limiar 1/(m-1), e a primeira precisa ser a melhor em S ou em R.
 ]
 
 #slide([7. VIKOR: exemplo numérico])[
