@@ -7,12 +7,14 @@ from __future__ import annotations
 
 import importlib.util
 import math
+import sys
 import unittest
 from pathlib import Path
 
 _CAMINHO = Path(__file__).resolve().parent.parent / "sad.py"
 _ESPEC = importlib.util.spec_from_file_location("sad", _CAMINHO)
 sad = importlib.util.module_from_spec(_ESPEC)
+sys.modules["sad"] = sad
 _ESPEC.loader.exec_module(sad)
 
 ALTERNATIVAS = sad.ALTERNATIVAS
