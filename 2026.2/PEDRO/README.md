@@ -39,6 +39,9 @@ web/index.html          aplicação web
 web/sad.js              núcleo em JavaScript
 web/exemplo.js          exemplo numérico compartilhado pela aplicação e pelos testes
 web/app.js              interface
+slides/seminario-sad.typ  fonte dos slides do seminário
+slides/seminario-sad.pdf  deck em 16:9
+slides/notas-orador.md    notas do orador com o tempo de cada slide
 requirements.txt        dependências
 ```
 
