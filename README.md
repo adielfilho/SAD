@@ -15,5 +15,9 @@ Este repositório foi criado para compartilhar os projetos desenvolvidos pelos a
 
 5. Abrir um PR para submissão.
 
+## Links
+[Slide](https://www.canva.com/design/DAHbnAqTOAc/ig9PCTmLHTLkMTA-jlYaIQ/view?utm_content=DAHbnAqTOAc&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hc7be81ae3f)
+
+
 ## Licença
 Este projeto está licenciado sob os termos da Licença MIT. Consulte o arquivo LICENSE para obter mais informações.
