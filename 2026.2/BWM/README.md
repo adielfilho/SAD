@@ -6,8 +6,8 @@ Projeto da disciplina Sistemas de Apoio à Decisão, CIn-UFPE, 2026.2, Prof. Adi
 
 O sistema replica o Exemplo 1 do artigo de Rezaei (2015), a escolha do meio de transporte, e estende o trabalho com o modelo linear e a análise de vários ótimos de Rezaei (2016).
 
-- Aplicação: `https://SEU-PROJETO.vercel.app` *(preencher após o deploy)*
-- API: `https://SEU-SERVICO.onrender.com/docs` *(preencher após o deploy; no plano gratuito do Render a primeira chamada pode levar até 1 minuto)*
+- Aplicação: `https://sad-inky-two.vercel.app/`
+- API: `https://sad-7n54.onrender.com/` 
 - Artigo base: REZAEI, J. Best-worst multi-criteria decision-making method. *Omega*, v. 53, p. 49-57, 2015. DOI: [10.1016/j.omega.2014.11.009](https://doi.org/10.1016/j.omega.2014.11.009)
 - Extensão: REZAEI, J. Best-worst multi-criteria decision-making method: Some properties and a linear model. *Omega*, v. 64, p. 126-130, 2016. DOI: [10.1016/j.omega.2015.12.001](https://doi.org/10.1016/j.omega.2015.12.001)
 - Slides do seminário: `https://canva.link/mxzos9wmbe2adfs`
