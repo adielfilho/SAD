@@ -128,6 +128,6 @@ Erros de validação usam HTTP 422 e retornam código, mensagem e campo quando a
 
 ## Integrantes e licença
 
-- **Equipe:** preencher com nomes e identificações dos integrantes.
+- **Equipe:** Dayane Lima, Gabriel Marvin, Jose Leandro e Vinicius Nobre
 - **Disciplina:** CIN0192 – Sistemas de Informação (SAD), CIn-UFPE.
 - **Licença:** [MIT](LICENSE).
