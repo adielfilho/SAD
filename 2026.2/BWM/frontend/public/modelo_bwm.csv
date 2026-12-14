@@ -1,0 +1,5 @@
+criterio,sentido,papel,melhor_sobre,sobre_pior,Opção A,Opção B,Opção C
+Preço,min,melhor,1,6,2500,3100,2800
+Qualidade,max,,2,4,7,9,8
+Prazo de entrega,min,,4,2,10,5,7
+Garantia,max,pior,6,1,12,24,12

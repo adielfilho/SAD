@@ -1,0 +1,18 @@
+# Blueprint do Render para a API (FastAPI).
+# No Render: New > Blueprint > escolha o fork > em "Blueprint Path" informe 2026.2/BWM/render.yaml
+# (ou crie um Web Service manualmente com os mesmos valores; veja o README).
+services:
+  - type: web
+    name: bwm-api
+    runtime: python
+    plan: free
+    rootDir: 2026.2/BWM/backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      # Endereço do frontend (separe vários com vírgula). Os domínios *.vercel.app já são liberados.
+      - key: CORS_ORIGINS
+        sync: false
