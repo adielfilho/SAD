@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAD: TOPSIS e VIKOR</title>
+<style>
+:root{--tinta:#1c1c1e;--fundo:#fbfbfd;--painel:#fff;--borda:#d5d7dd;--realce:#0b5fff;--alerta:#a63a00;--ok:#0f6b3f}
+*{box-sizing:border-box}
+body{margin:0;padding:1.5rem;font-family:system-ui,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;color:var(--tinta);background:var(--fundo)}
+header,main,footer{max-width:70rem;margin:0 auto}
+h1{font-size:1.6rem;margin:0 0 .4rem}
+h2{font-size:1.2rem;margin:0 0 .75rem}
+h3{font-size:1rem;margin:1rem 0 .4rem}
+.sub{margin:0;color:#4a4a4f}
+section{background:var(--painel);border:1px solid var(--borda);border-radius:8px;padding:1rem 1.25rem;margin-bottom:1.25rem}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--borda);padding:.4rem .5rem;text-align:left}
+th{background:#eef0f5;font-weight:600}
+input[type=text],input[type=number]{width:100%;padding:.3rem .4rem;border:1px solid var(--borda);border-radius:4px;font:inherit}
+input[type=number]{max-width:9rem}
+input:focus-visible,button:focus-visible{outline:3px solid var(--realce);outline-offset:1px}
+button{font:inherit;padding:.4rem .8rem;border:1px solid var(--borda);border-radius:4px;background:#f2f3f7;cursor:pointer}
+button:hover{background:#e6e8ef}
+button.principal{background:var(--realce);border-color:var(--realce);color:#fff}
+.acoes{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.rolagem{overflow-x:auto}
+table.resultado{margin-bottom:.5rem}
+table.resultado td:first-child{font-weight:600}
+.aviso{margin:.75rem 0 0;font-size:.95rem}
+.aviso.ok{color:var(--ok)}
+.aviso.alerta{color:var(--alerta);font-weight:600}
+.erro{color:var(--alerta);font-weight:600;min-height:1.5rem}
+.destaque{font-weight:600;margin-top:.5rem}
+.dica{color:#4a4a4f;font-size:.95rem}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+label{display:block;margin-bottom:.4rem}
+output{font-weight:600}
+footer{color:#4a4a4f;font-size:.9rem;margin-top:1.5rem}
+@media (max-width:640px){body{padding:.75rem}th,td{padding:.3rem}h1{font-size:1.3rem}}
+@media print{body{background:#fff}section{break-inside:avoid;border-color:#999}.acoes,button{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Sistema de Apoio à Decisão: TOPSIS e VIKOR</h1>
+  <p class="sub">Edite critérios, pesos e matriz de decisão. O sistema mostra todos os
+    passos intermediários dos dois métodos e o ranking final.</p>
+</header>
+<main>
+  <section aria-labelledby="t1">
+    <h2 id="t1">1. Critérios e pesos</h2>
+    <table id="tabela-criterios">
+      <thead><tr><th scope="col">Critério</th><th scope="col">Peso</th>
+        <th scope="col">Minimizar</th><th scope="col"><span class="oculto">Remover</span></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="acoes">
+      <button type="button" id="adicionar-criterio">Adicionar critério</button>
+      <button type="button" id="adicionar-alternativa">Adicionar alternativa</button>
+      <button type="button" id="restaurar-exemplo">Restaurar exemplo</button>
+    </div>
+  </section>
+  <section aria-labelledby="t2">
+    <h2 id="t2">2. Matriz de decisão</h2>
+    <div class="rolagem">
+      <table id="tabela-matriz"><thead><tr></tr></thead><tbody></tbody></table>
+    </div>
+    <p id="soma-pesos" class="aviso" role="status"></p>
+  </section>
+  <section aria-labelledby="t3">
+    <h2 id="t3">3. Parâmetro do VIKOR</h2>
+    <label for="parametro-v">Peso da maioria dos critérios (v): <output id="valor-v">0,50</output></label>
+    <input type="range" id="parametro-v" min="0" max="1" step="0.05" value="0.5">
+    <p class="dica">v = 0 decide pelo pior critério (veto); v = 1 decide pelo conjunto (consenso).
+      O padrão de Opricovic e Tzeng é v = 0,5.</p>
+    <div class="acoes">
+      <button type="button" id="calcular" class="principal">Calcular</button>
+      <button type="button" id="exportar">Exportar JSON</button>
+      <button type="button" id="imprimir">Imprimir</button>
+    </div>
+    <p id="erro" class="erro" role="alert"></p>
+  </section>
+  <section aria-labelledby="t4" id="secao-topsis" hidden><h2 id="t4">Resultado do TOPSIS</h2>
+    <div id="resultado-topsis"></div></section>
+  <section aria-labelledby="t5" id="secao-vikor" hidden><h2 id="t5">Resultado do VIKOR</h2>
+    <div id="resultado-vikor"></div></section>
+  <section aria-labelledby="t6" id="secao-conclusao" hidden><h2 id="t6">Conclusão</h2>
+    <div id="resultado-conclusao"></div></section>
+</main>
+<footer>
+  <p>Implementação própria dos métodos de Hwang e Yoon (1981) e de Opricovic e Tzeng
+    (1998, 2004). Os cálculos rodam no navegador; nenhum dado sai desta página.</p>
+</footer>
+<script src="exemplo.js"></script>
+<script src="sad.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
