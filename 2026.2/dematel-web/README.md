@@ -2,7 +2,7 @@
 
 Aplicação web desenvolvida para a disciplina **CIN0192 – Sistemas de Informação (SAD)** do Centro de Informática da Universidade Federal de Pernambuco (CIn-UFPE). Apoia análises de decisão multicritério pelo **DEMATEL clássico** e pelo **DEMATEL hierárquico**, que organiza subsistemas e fatores por meio da super matriz IDR (*Influence-Direct-Relation*).
 
-> **Aplicação em produção:** https://seu-link.vercel.app (atualizar após o deploy)
+> **Aplicação em produção:** https://sad-kohl.vercel.app
 
 A API é sem estado: não usa banco de dados e não armazena matrizes ou arquivos enviados.
 
